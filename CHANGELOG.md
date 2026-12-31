@@ -50,6 +50,9 @@ Wave 6: collections become the interest model (see `ROADMAP.md` and
   and does not run the built-in scrape scheduler in that process. The rest of
   app start-up is unchanged: it still runs its idempotent schema check.
 
+- **`ArxivApiBackend.fetch(sort_by="relevance")`** returns the best matches of a
+  query first. The default stays newest first.
+
 ### Changed
 - While a collection profile exists, the profile description and the learned
   ranker no longer feed the "Learned interests" signal or the admission gate

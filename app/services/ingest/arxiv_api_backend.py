@@ -332,8 +332,10 @@ class ArxivApiBackend:
         progress_callback: ProgressCallback | None = None,
         user_agent: str | None = None,
         query: str | None = None,
+        sort_by: str = "submittedDate",
         **kwargs: Any,
     ) -> list[PaperCandidate]:
+        """``sort_by`` is arXiv's ``sortBy``: ``submittedDate`` (newest first) or ``relevance`` (best match first)."""
         del kwargs
 
         if not (categories or query) or max_results <= 0:
@@ -354,7 +356,7 @@ class ArxivApiBackend:
                 response = request_arxiv_api(
                     {
                         "search_query": query_str,
-                        "sortBy": "submittedDate",
+                        "sortBy": sort_by,
                         "sortOrder": "descending",
                         "start": start,
                         "max_results": batch_limit,
