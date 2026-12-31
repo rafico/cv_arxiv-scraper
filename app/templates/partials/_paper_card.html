@@ -26,6 +26,11 @@
             {% include "partials/_paper_authors.html" %}
         </p>
 
+        {# ── My note, readable without opening the details ── #}
+        {% if paper.user_notes %}
+        <p class="text-xs text-fg-muted leading-relaxed mb-3" style="white-space: pre-line">{{ paper.user_notes }}</p>
+        {% endif %}
+
         {# ── Matched terms ── #}
         {% if paper.matched_terms_list %}
         <div class="flex flex-wrap gap-1 mb-3">
