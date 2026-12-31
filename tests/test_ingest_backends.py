@@ -206,6 +206,17 @@ class ArxivApiBackendTests(TestCase):
         )
 
     @patch("app.services.ingest.arxiv_api_backend.request_with_backoff")
+    def test_fetch_sorts_by_date_unless_relevance_is_asked(self, mock_request):
+        mock_request.return_value = Mock(text=ARXIV_API_XML_PAGE_ONE)
+        search = {"categories": [], "query": 'abs:"ovs"', "start_dt": date(2019, 1, 1), "end_dt": date(2026, 4, 2)}
+
+        for extra, expected in (({}, "submittedDate"), ({"sort_by": "relevance"}, "relevance")):
+            candidates = ArxivApiBackend().fetch(**search, **extra)
+            params = mock_request.call_args.kwargs["params"]
+            self.assertEqual([c.arxiv_id for c in candidates], ["2604.00002"])
+            self.assertEqual((params["sortBy"], params["sortOrder"]), (expected, "descending"))
+
+    @patch("app.services.ingest.arxiv_api_backend.request_with_backoff")
     def test_fetch_runs_a_query_without_categories(self, mock_request):
         mock_request.return_value = Mock(text=ARXIV_API_XML_PAGE_ONE)
         window = {"start_dt": date(2019, 1, 1), "end_dt": date(2026, 4, 2)}

@@ -50,7 +50,14 @@ Wave 6: collections become the interest model (see `ROADMAP.md` and
   and does not run the built-in scrape scheduler in that process. The rest of
   app start-up is unchanged: it still runs its idempotent schema check.
 
+- **`ArxivApiBackend.fetch(sort_by="relevance")`** returns the best matches of a
+  query first. The default stays newest first.
+
 ### Changed
+- Your note and your tags show on every paper in the list and in the visual
+  grid, without opening **More details** (which is still where you edit them).
+- The "Getting Started" box shows in the inbox only, no longer above a
+  collection.
 - While a collection profile exists, the profile description and the learned
   ranker no longer feed the "Learned interests" signal or the admission gate
   (`candidate_threshold` is not used either), for every interest profile.

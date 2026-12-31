@@ -64,6 +64,21 @@ class CollectionDashboardTests(FlaskDBTestCase):
 
         self.assertIn("ByteTrack Seed", self.client.get(f"/?collection={collection.id}").get_data(as_text=True))
 
+    def test_notes_and_tags_show_without_opening_the_details(self):
+        collection = Collection(name="Reading List")
+        paper = _make_paper(8, user_notes="First step: <b>try</b> it", user_tags=["fog"])
+        db.session.add_all([collection, paper])
+        db.session.flush()
+        db.session.add(PaperCollection(paper_id=paper.id, collection_id=collection.id))
+        db.session.commit()
+
+        for density in ("list", "visual"):
+            text = self.client.get(f"/?collection={collection.id}&density={density}").get_data(as_text=True)
+            self.assertIn("First step: &lt;b&gt;try&lt;/b&gt; it</p>", text)
+            self.assertIn('<span class="badge badge-neutral">fog</span>', text)
+            self.assertNotIn("Getting Started", text)
+        self.assertIn("Getting Started", self.client.get("/").get_data(as_text=True))
+
     def test_collection_view_renders_manager_controls(self):
         collection = Collection(name="Survey Seeds")
         paper = _make_paper(1)

@@ -48,6 +48,11 @@
         </div>
     </div>
 
+    {# ── My note, readable without opening the details ── #}
+    {% if paper.user_notes %}
+    <p class="px-4 text-xs text-fg-muted leading-relaxed" style="white-space: pre-line; padding-bottom: 0.75rem">{{ paper.user_notes }}</p>
+    {% endif %}
+
     <div class="card-details hidden border-t border-edge px-4 py-4" data-card-details>
         {% include "partials/_paper_details.html" %}
     </div>
